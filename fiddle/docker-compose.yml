@@ -10,12 +10,40 @@ services:
       - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
       - ALLOWED_EMAIL=${ALLOWED_EMAIL:-ashvin.kasture12345@gmail.com}
       - PUBLIC_URL=https://hermes.ashtech.dev/fiddle
+      - SQL_POSTGRES_HOST=postgres
+      - SQL_POSTGRES_PORT=5432
+      - SQL_POSTGRES_DB=fiddle_sql
+      - SQL_POSTGRES_USER=fiddle_sql
+      - SQL_POSTGRES_PASSWORD=${SQL_POSTGRES_PASSWORD}
     volumes:
       - fiddle-saved-programs:/data/saved-programs
     tmpfs:
       - /tmp/fiddle-runs:size=256m,uid=1501,gid=1501,exec
     networks:
       - fiddle-net
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: fiddle-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=fiddle_sql
+      - POSTGRES_USER=fiddle_sql
+      - POSTGRES_PASSWORD=${SQL_POSTGRES_PASSWORD}
+    # Small-VPS-friendly resource settings: this is a playground database, not a production store.
+    command: >
+      postgres
+      -c shared_buffers=32MB
+      -c max_connections=20
+      -c work_mem=4MB
+      -c effective_cache_size=128MB
+    volumes:
+      - fiddle-postgres-data:/var/lib/postgresql/data
+    networks:
+      - fiddle-net
+    # No published host port - only reachable from the fiddle service on the internal network.
 
 networks:
   fiddle-net:
@@ -23,3 +51,4 @@ networks:
 
 volumes:
   fiddle-saved-programs:
+  fiddle-postgres-data:

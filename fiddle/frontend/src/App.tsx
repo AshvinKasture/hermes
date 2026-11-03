@@ -4,6 +4,7 @@ import type * as monacoEditor from 'monaco-editor'
 import { useDebugger } from './debug/useDebugger'
 import { SaveModal, OpenModal } from './ProgramModals'
 import { programsApi } from './programsApi'
+import { useSqlPane, DEFAULT_SQL } from './SqlPane'
 import './App.css'
 
 const DEFAULT_CODE = `using System;
@@ -32,6 +33,7 @@ interface Me {
 }
 
 type Mode = 'run' | 'debug'
+type Language = 'csharp' | 'sql'
 
 function App() {
   const [code, setCode] = useState(DEFAULT_CODE)
@@ -41,6 +43,8 @@ function App() {
   const [elapsedMs, setElapsedMs] = useState<number | null>(null)
   const [me, setMe] = useState<Me | null>(null)
   const [mode, setMode] = useState<Mode>('run')
+  const [language, setLanguage] = useState<Language>('csharp')
+  const [sqlCode, setSqlCode] = useState(DEFAULT_SQL)
   const [watchInput, setWatchInput] = useState('')
   const [consoleInput, setConsoleInput] = useState('')
   const [currentProgramName, setCurrentProgramName] = useState<string | null>(null)
@@ -60,6 +64,8 @@ function App() {
   const dbg = useDebugger()
   const dbgRef = useRef(dbg)
   dbgRef.current = dbg
+
+  const sqlPane = useSqlPane(sqlCode)
 
   useEffect(() => {
     fetch('/fiddle/api/auth/me')
@@ -244,17 +250,27 @@ function App() {
     <div className="app">
       <header className="topbar">
         <h1>
-          C# Fiddle
+          {language === 'csharp' ? 'C# Fiddle' : 'SQL Fiddle'}
           {currentProgramName && <span className="current-program-name"> — {currentProgramName}</span>}
         </h1>
         <div className="mode-toggle">
-          <button className={mode === 'run' ? 'mode-btn active' : 'mode-btn'} onClick={() => setMode('run')}>
-            Run
+          <button className={language === 'csharp' ? 'mode-btn active' : 'mode-btn'} onClick={() => setLanguage('csharp')}>
+            C#
           </button>
-          <button className={mode === 'debug' ? 'mode-btn active' : 'mode-btn'} onClick={() => setMode('debug')}>
-            Debug
+          <button className={language === 'sql' ? 'mode-btn active' : 'mode-btn'} onClick={() => setLanguage('sql')}>
+            SQL
           </button>
         </div>
+        {language === 'csharp' && (
+          <div className="mode-toggle">
+            <button className={mode === 'run' ? 'mode-btn active' : 'mode-btn'} onClick={() => setMode('run')}>
+              Run
+            </button>
+            <button className={mode === 'debug' ? 'mode-btn active' : 'mode-btn'} onClick={() => setMode('debug')}>
+              Debug
+            </button>
+          </div>
+        )}
         <div className="topbar-right">
           {me?.email && <span className="user-email">{me.email}</span>}
           {saveStatus && <span className="save-status">{saveStatus}</span>}
@@ -266,17 +282,28 @@ function App() {
               Save
             </button>
           </div>
-          {mode === 'run' && (
+          {mode === 'run' && language === 'csharp' && (
             <button className="run-btn" onClick={() => void runCode()} disabled={running}>
               {running ? 'Running…' : 'Run ▶ (Ctrl+Enter)'}
             </button>
           )}
-          {mode === 'debug' && !debugActive && (
+          {language === 'sql' && (
+            <>
+              <button className="file-btn" onClick={() => void sqlPane.reset()} disabled={sqlPane.resetting} title="Drop and recreate your SQL schema">
+                {sqlPane.resetting ? 'Resetting…' : 'Reset Schema'}
+              </button>
+              {sqlPane.resetMessage && <span className="save-status">{sqlPane.resetMessage}</span>}
+              <button className="run-btn" onClick={() => void sqlPane.run()} disabled={sqlPane.running}>
+                {sqlPane.running ? 'Running…' : 'Run ▶ (Ctrl+Enter)'}
+              </button>
+            </>
+          )}
+          {mode === 'debug' && !debugActive && language === 'csharp' && (
             <button className="run-btn debug-btn" onClick={startDebug}>
               Start Debugging ▶
             </button>
           )}
-          {mode === 'debug' && debugActive && (
+          {mode === 'debug' && debugActive && language === 'csharp' && (
             <div className="debug-toolbar">
               <button disabled={dbg.status !== 'paused'} onClick={() => void dbg.continueExec()} title="Continue">
                 ▶
@@ -301,15 +328,17 @@ function App() {
         <div className="editor-pane">
           <Editor
             height="100%"
-            defaultLanguage="csharp"
-            value={code}
-            onChange={(v) => setCode(v ?? '')}
+            defaultLanguage={language === 'sql' ? 'sql' : 'csharp'}
+            language={language === 'sql' ? 'sql' : 'csharp'}
+            value={language === 'sql' ? sqlCode : code}
+            onChange={(v) => (language === 'sql' ? setSqlCode(v ?? '') : setCode(v ?? ''))}
             onMount={handleMount}
             theme="vs-dark"
             options={{ fontSize: 14, minimap: { enabled: false }, automaticLayout: true, glyphMargin: true }}
           />
         </div>
-        {mode === 'run' && (
+        {language === 'sql' && sqlPane.render()}
+        {language === 'csharp' && mode === 'run' && (
           <div className="output-pane">
             <div className="output-header">
               Output
@@ -324,7 +353,7 @@ function App() {
             </pre>
           </div>
         )}
-        {mode === 'debug' && (
+        {language === 'csharp' && mode === 'debug' && (
           <div className="debug-pane">
             <div className="debug-status">
               <span className={`status-badge status-${dbg.status}`}>{dbg.status}</span>

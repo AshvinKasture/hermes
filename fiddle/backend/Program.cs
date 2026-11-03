@@ -18,6 +18,8 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<CodeRunnerService>();
 builder.Services.AddSingleton<DebugSessionService>();
 builder.Services.AddSingleton<SavedProgramsService>();
+builder.Services.AddSingleton<SqlRunnerService>();
+builder.Services.AddHostedService<SqlSchemaCleanupService>();
 
 builder.Services.AddAuthentication(options =>
 {

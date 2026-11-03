@@ -636,3 +636,67 @@ body {
   opacity: 0.5;
   cursor: default;
 }
+
+/* SQL Fiddle mode */
+.sql-output-pane .output-body {
+  display: block;
+}
+
+.sql-statement-result {
+  margin-bottom: 1rem;
+}
+
+.sql-statement-header {
+  color: #6a9955;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.sql-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #3c3c3c;
+  border-radius: 4px;
+}
+
+.sql-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.8rem;
+}
+
+.sql-table th,
+.sql-table td {
+  border: 1px solid #3c3c3c;
+  padding: 0.3rem 0.6rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sql-table th {
+  background: #252526;
+  color: #d4d4d4;
+}
+
+.sql-table tbody tr:nth-child(even) {
+  background: #1e1e1e;
+}
+
+.sql-table tbody tr:nth-child(odd) {
+  background: #202020;
+}
+
+.sql-empty-result {
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.sql-error-block {
+  white-space: pre-wrap;
+  font-family: 'SF Mono', Consolas, monospace;
+  font-size: 0.85rem;
+  margin: 0;
+  padding: 0.75rem;
+  background: #2d1414;
+  border: 1px solid #5a2323;
+  border-radius: 4px;
+}
