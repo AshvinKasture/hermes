@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101315" />
+    <meta name="description" content="A fresh, arcade-inspired maze-driving game." />
+    <title>Rally-X | Neon Run</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./">NEON<span>RUN</span></a>
+        <div class="eyebrow">ARCADE MAZE RALLY · ORIGINAL RULESET</div>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">SOUND OFF</button>
+      </header>
+      <section class="game-layout" aria-label="Neon Run game">
+        <div class="cabinet">
+          <div class="status-row">
+            <div><span class="label">SCORE</span><strong id="score">000000</strong></div>
+            <div><span class="label">ROUND</span><strong id="round">01</strong></div>
+            <div><span class="label">FLAGS</span><strong id="flags">10</strong></div>
+            <div><span class="label">CARS</span><strong id="lives">♥ ♥ ♥</strong></div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="game" width="832" height="576" aria-label="Maze driving game. Use arrow keys or WASD to drive; space to use smoke."></canvas>
+            <div class="overlay" id="overlay">
+              <div class="overlay-card">
+                <div class="mini-label" id="overlay-kicker">INSERT COIN</div>
+                <h1 id="overlay-title">NEON RUN</h1>
+                <p id="overlay-copy">Collect every flag. Stay ahead of the red cars.</p>
+                <button id="start" type="button">START GAME <span>↗</span></button>
+                <div class="keys-hint">ARROWS / WASD: KEEP DRIVING · SPACE: SMOKE</div>
+              </div>
+            </div>
+          </div>
+          <div class="fuel-row"><span class="label">FUEL</span><div class="fuel-track"><div id="fuel-bar"></div></div><strong id="fuel">60</strong><span class="fuel-note">SMOKE −3</span></div>
+          <div class="below"><span>ONE PLAYER · HIGH SCORE CHASE</span><span id="round-note">10 FLAGS TO CLEAR</span></div>
+        </div>
+        <aside class="side-panel">
+          <div class="panel-card map-card"><div class="panel-heading"><span>RADAR</span><span class="live-dot"></span></div><canvas id="radar" width="260" height="180" aria-label="Radar showing your car, flags, and pursuers"></canvas><div class="legend"><span><i class="dot player-dot"></i>YOU</span><span><i class="dot flag-dot"></i>FLAGS</span><span><i class="dot enemy-dot"></i>CHASE</span></div></div>
+          <div class="panel-card"><div class="panel-heading">FIELD NOTES</div><p>Press a direction once to keep driving; press another to turn. Collect every flag.</p><p>Smoke buys a moment—but costs <b>3 fuel</b>. Fuel drains while you drive.</p><p class="warning">Challenge rounds: pursuers wait until your fuel is gone.</p></div>
+          <div class="controls"><div class="panel-heading">CONTROLS</div><div><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>DRIVE</span></div><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>ALTERNATE</span></div><div><kbd>SPACE</kbd><span>SMOKE SCREEN</span></div></div>
+        </aside>
+      </section>
+      <footer>AN ORIGINAL ARCADE HOMAGE <span>·</span> MADE FOR THE LONG WAY ROUND</footer>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

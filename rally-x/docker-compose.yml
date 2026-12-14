@@ -1,0 +1,16 @@
+services:
+  rally-x:
+    build: .
+    container_name: rally-x
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9130:8080"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
