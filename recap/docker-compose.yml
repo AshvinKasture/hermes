@@ -1,0 +1,24 @@
+services:
+  recap:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9122:9122"
+    environment:
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:?Set AZURE_STORAGE_CONNECTION_STRING}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:?Set AZURE_STORAGE_CONTAINER}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?Set GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:?Set GOOGLE_CLIENT_SECRET}
+      RECAP_SESSION_SECRET: ${RECAP_SESSION_SECRET:?Set RECAP_SESSION_SECRET}
+      RECAP_ALLOWED_EMAIL: ${RECAP_ALLOWED_EMAIL:?Set RECAP_ALLOWED_EMAIL}
+      RECAP_PUBLIC_URL: ${RECAP_PUBLIC_URL:?Set RECAP_PUBLIC_URL}
+      RECAP_SESSION_DB: /data/sessions.sqlite
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-2147483648}
+      PORT: 9122
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - recap_sessions:/data
+volumes:
+  recap_sessions:

@@ -1,0 +1,19 @@
+{
+  "name": "recap",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@azure/storage-blob": "^12.34.0",
+    "google-auth-library": "^10.9.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
